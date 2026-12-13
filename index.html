@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Backdraft: Timeline & Market Divergence (2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+        .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+        .font-header { font-family: 'Cinzel', serif; }
+        .font-sans-ui { font-family: 'Inter', system-ui, sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-[#0b1322] text-[#f1f5f9] font-sans-ui min-h-screen p-4 md:p-8 selection:bg-amber-500 selection:text-black">
+
+    <div class="max-w-6xl mx-auto bg-[#0f172a] rounded-2xl border border-slate-800 shadow-2xl overflow-hidden p-6 md:p-8">
+        
+        <!-- Header Section -->
+        <header class="border-b border-slate-800 pb-6 mb-8 text-center md:text-left md:flex md:items-center md:justify-between">
+            <div>
+                <p class="text-amber-500 font-semibold tracking-widest text-xs uppercase mb-1 font-header">TIME-STYLE SPECIAL REPORT // FORENSIC MARKET ANALYSIS</p>
+                <h1 class="text-3xl md:text-4xl font-bold font-serif-display text-white tracking-tight leading-tight">
+                    THE AI BACKDRAFT
+                </h1>
+                <p class="text-slate-400 mt-2 text-sm md:text-base font-medium">
+                    How Big Tech lit the fire, Wall Street shrugged, and Bitcoin took the fall ($80K → $45K)
+                </p>
+            </div>
+            <div class="mt-4 md:mt-0 flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold rounded-full">2026 Narrative Audit</span>
+                <span class="px-3 py-1 bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold rounded-full">Bitcoin Crash (~45%)</span>
+                <span class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full">Local Open-Source AI</span>
+            </div>
+        </header>
+
+        <!-- Interactive Tabs/Filters -->
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4">
+            <button onclick="filterTimeline('all')" id="btn-all" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-amber-500 text-slate-950 transition-all duration-200">
+                All 11 Milestones
+            </button>
+            <button onclick="filterTimeline('fud')" id="btn-fud" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
+                Multi-Stage Crypto FUD
+            </button>
+            <button onclick="filterTimeline('market')" id="btn-market" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
+                Market Divergence (QQQ vs BTC)
+            </button>
+            <button onclick="filterTimeline('washington')" id="btn-washington" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
+                Washington Fire Hose (TRACE & SAFE AI)
+            </button>
+        </div>
+
+        <!-- Main Chart & Timeline Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left & Center: Chart & Timeline Track -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Market Performance Visualizer -->
+                <div class="bg-[#090d16] border border-slate-800/80 rounded-xl p-4 md:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-bold tracking-wider text-slate-400 uppercase font-sans-ui">
+                            Performance Index (Base Jul 28, 2026 = 100)
+                        </h3>
+                        <div class="flex items-center gap-4 text-xs font-semibold">
+                            <span class="flex items-center gap-1.5 text-blue-400">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> QQQ: -0.8%
+                            </span>
+                            <span class="flex items-center gap-1.5 text-red-400">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> BTC: -45.5%
+                            </span>
+                            <span class="flex items-center gap-1.5 text-emerald-400">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> CIBR: +20.1%
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Mini chart representation -->
+                    <div class="h-48 relative border-b border-l border-slate-800 flex items-end justify-between px-2 pt-4">
+                        <!-- Background Grid lines -->
+                        <div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 text-[10px] text-slate-600">
+                            <div class="border-t border-slate-700 w-full pt-1">+20% (CIBR)</div>
+                            <div class="border-t border-slate-700 w-full pt-1">0% (Jul 28 Base)</div>
+                            <div class="border-t border-slate-700 w-full pt-1">-20%</div>
+                            <div class="border-t border-slate-700 w-full pt-1">-45% (BTC Low)</div>
+                        </div>
+
+                        <!-- Sparklines SVG overlay -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100">
+                            <!-- CIBR green -->
+                            <path d="M 0 50 L 15 48 L 35 45 L 55 42 L 75 35 L 85 32 L 100 30" fill="none" stroke="#10b981" stroke-width="2.5" />
+                            <!-- QQQ blue -->
+                            <path d="M 0 50 L 15 47 L 35 48 L 55 52 L 75 49 L 85 53 L 100 51" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+                            <!-- BTC red-orange -->
+                            <path d="M 0 50 L 15 54 L 35 59 L 55 64 L 75 72 L 85 92 L 100 87" fill="none" stroke="#ef4444" stroke-width="2.5" />
+                        </svg>
+
+                        <!-- Marker points and dates -->
+                        <div class="absolute bottom-1 left-2 text-[10px] text-slate-500">Jul 28 ($80K)</div>
+                        <div class="absolute bottom-1 left-1/3 text-[10px] text-slate-500">Sep-Nov</div>
+                        <div class="absolute bottom-1 right-24 text-[10px] text-red-400 font-semibold">Dec 2-4 ($41.7K)</div>
+                        <div class="absolute bottom-1 right-2 text-[10px] text-slate-500">Dec 11 ($45.6K)</div>
+                    </div>
+                </div>
+
+                <!-- Timeline Cards Container -->
+                <div id="timeline-container" class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+                    <!-- Dynamic cards injected via JS -->
+                </div>
+            </div>
+
+            <!-- Right: Full Details Panel -->
+            <div class="bg-[#0b1322] border border-slate-800 rounded-xl p-6 h-fit sticky top-6">
+                <div id="detail-header" class="border-b border-slate-800 pb-4 mb-4">
+                    <span id="detail-tag" class="px-2 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold uppercase rounded">
+                        Selected Event
+                    </span>
+                    <h2 id="detail-title" class="text-xl font-bold font-serif-display text-white mt-2">
+                        Click any milestone to inspect
+                    </h2>
+                    <p id="detail-actor" class="text-xs text-slate-400 mt-1 font-mono"></p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">The Narrative Playbook</h4>
+                        <p id="detail-summary" class="text-sm text-slate-300 mt-1 leading-relaxed">
+                            Select any node on the timeline to inspect the documented evidence, financial impact, and legislative text.
+                        </p>
+                    </div>
+
+                    <div id="detail-market-box" class="bg-slate-900/60 p-4 rounded-lg border border-slate-800/80 hidden">
+                        <h4 class="text-xs font-bold text-amber-500 uppercase tracking-wider">Market Impact & Receipts</h4>
+                        <p id="detail-market" class="text-sm text-slate-300 mt-1 leading-relaxed"></p>
+                    </div>
+
+                    <div id="detail-reality-box" class="bg-slate-900/60 p-4 rounded-lg border border-slate-800/80 hidden">
+                        <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">The Forensic Reality Check</h4>
+                        <p id="detail-reality" class="text-sm text-slate-300 mt-1 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Notes -->
+        <footer class="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col md:flex-row md:justify-between gap-4">
+            <div>
+                Data Sources: Market tape (NASDAQ: QQQ, BTC/USD, CIBR ETF, Jul-Dec 2026); Michał Piszczek AI Cryptanalysis Timeline (2019-2026); SAFE AI Act Draft (Dec 2, 2026); TRACE Act H.R. 11301 (Dec 9, 2026).
+            </div>
+            <div>
+                &copy; 2026 Retail Trader & Builder Network. Shared under Open Weights / Public Discourse.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const milestones = [
+            {
+                id: 1,
+                date: "1984 / Aug 29, 1997",
+                category: "cultural",
+                title: "Skynet & Backdraft Cultural Blueprint",
+                actor: "Hollywood (The Terminator / T2 / Backdraft)",
+                summary: "Terminator establishes 'Judgment Day' (August 29, 1997), wiring the public psyche to equate AI with military extinction. Backdraft (1991) establishes the inside-arsonist crisis playbook: lighting fires to justify authority and funding.",
+                market: "Cultural baseline decades before GPUs. Pre-conditioned the public to panic at existential software narratives.",
+                reality: "Linear algebra running on graphics cards gets framed as an autonomous rogue military mainframe.",
+                type: "Cultural Foundations"
+            },
+            {
+                id: 2,
+                date: "2014 – May 2023",
+                category: "rhetoric",
+                title: "Nuclear-Scale Risk Framing",
+                actor: "Hawking, Musk, Hinton & 350+ AI Leaders",
+                summary: "Early warnings from Hawking and Musk culminate in Geoffrey Hinton leaving Google and 350+ executives signing the open letter equating AI risk to pandemics and nuclear war.",
+                market: "QQQ surges into the generative wave (~$348) as existential framing provides high-stakes narrative cover.",
+                reality: "Established 'nuclear-scale' framing during the commercial rollout and venture capital surge.",
+                type: "Existential Rhetoric"
+            },
+            {
+                id: 3,
+                date: "Jan – Feb 2026",
+                category: "rhetoric",
+                title: "Peril Essay & Safety Pledge Retreat",
+                actor: "Anthropic (Amodei, Kaplan, Sharma)",
+                summary: "CEO Dario Amodei warns of civilizational peril. Weeks later, Anthropic weakens its 2023 Responsible Scaling Policy to match rivals; Sharma resigns warning 'the world is in peril'; Anthropic commits $20M+ to Public First Action.",
+                market: "QQQ trades around $607 during Q1 compression; BTC trades near $84,500.",
+                reality: "Preaching civilizational danger while dropping safety pauses, entering S-1 IPO prep, and expanding political lobbying.",
+                type: "Corporate Positioning"
+            },
+            {
+                id: 4,
+                date: "June 1 – 12, 2026",
+                category: "washington",
+                title: "S-1 IPO Filing & Claude Fable 5 Shutdown",
+                actor: "Anthropic, Amazon & Commerce Department",
+                summary: "Anthropic files confidential S-1 with $900.9B compute commitments, calls for an industry-wide slowdown, and launches Fable 5, only for Commerce to halt it over export rules after an X jailbreak.",
+                market: "QQQ rises to $736; BTC holds near $81,200.",
+                reality: "Rivals and export regulators weaponize the industry's own existential rhetoric to freeze model releases.",
+                type: "Regulatory Friction"
+            },
+            {
+                id: 5,
+                date: "July 28, 2026",
+                category: "fud",
+                title: "Crypto FUD Stage 1: HAWK-256 Margin Cut",
+                actor: "Anthropic (Claude Mythos Preview)",
+                summary: "Anthropic reports a key-recovery margin cut (2^64 to 2^38) on HAWK-256—an undeployed NIST lattice candidate—alongside an impractical 7-round AES-128 attack.",
+                market: "BTC baseline near $80,000 before the multi-month FUD campaign takes hold. QQQ near $688.",
+                reality: "HAWK was never deployed; deployed schemes (RSA-2048, ECDSA, AES-256) remained completely untouched.",
+                type: "Multi-Stage FUD"
+            },
+            {
+                id: 6,
+                date: "September 8 – 19, 2026",
+                category: "fud",
+                title: "Crypto FUD Stage 2: RSA-896 & Coxon Thread",
+                actor: "Cognition, Stephen Weis & Jacob Coxon",
+                summary: "Researcher Jacob Coxon resigns in a viral thread warning AI could kill everyone by 2030. Cognition and Anthropic port old sifting code (CADO-NFS) to GPUs to factor RSA-260 and RSA-896.",
+                market: "QQQ peaks at $739.77; BTC begins drifting down toward $71,500.",
+                reality: "Zero new mathematics. Factoring RSA-896 on GPUs is still 35 billion times short of threatening RSA-2048.",
+                type: "Multi-Stage FUD"
+            },
+            {
+                id: 7,
+                date: "November 19 – 25, 2026",
+                category: "fud",
+                title: "Crypto FUD Stage 3: $81.3B IPO & RSA Rumors",
+                actor: "Anthropic (NASDAQ: ANT) & Google Cogentic",
+                summary: "Anthropic raises $81.3B at a ~$2T+ valuation. Google Research posts unreviewed Cogentic sieve bounds while unsubstantiated rumors spread that a lab factored RSA-2048.",
+                market: "QQQ falls -5.67% to $608.45 on IPO liquidity drain; BTC slides to $62,500.",
+                reality: "Unverified rumors and unrunnable theoretical bounds blur into headlines that AI is breaking encryption.",
+                type: "Market Setup"
+            },
+            {
+                id: 8,
+                date: "Nov 30 – Dec 4, 2026",
+                category: "fud",
+                title: "Crypto FUD Stage 4: Galactic Algo & BTC Crash",
+                actor: "Anthropic, NSA & Crypto Markets",
+                summary: "Anthropic declares a 6-week safety pause claiming its AI cracked post-quantum encryption, coinciding with an NSA advisory. The finding is an unrunnable 'galactic algorithm' requiring non-existent hardware.",
+                market: "QQQ shrugs ($666 → $672), CIBR surges +8.33%, while Bitcoin crashes from $59,000 to ~$41,700—a ~45% drop from $80K with $4B–$9B in realized losses.",
+                reality: "Zero deployed cryptography was broken, yet panicked crypto holders absorb record capitulation losses over a phantom threat.",
+                type: "The Payoff"
+            },
+            {
+                id: 9,
+                date: "December 2 – 8, 2026",
+                category: "washington",
+                title: "SAFE AI Act Draft & Cloud KYC Push",
+                actor: "Reps. Jacobs, Maloy, Beyer & Microsoft (Brad Smith)",
+                summary: "SAFE AI Act draft released placing perpetual strict liability on open-weight releases; Anthropic and OpenAI ban encryption research; Brad Smith lobbies Congress for cloud KYC laws.",
+                market: "QQQ slips toward $649 on regulatory scrutiny; BTC consolidates near $43,800.",
+                reality: "Weaponizing encryption headlines to make publishing U.S. open weights legally uninsurable.",
+                type: "Regulatory Fire Hose"
+            },
+            {
+                id: 10,
+                date: "December 9, 2026",
+                category: "washington",
+                title: "TRACE Act (H.R. 11301) Introduced",
+                actor: "Reps. Josh Gottheimer & John Moolenaar",
+                summary: "Bipartisan bill requiring Hugging Face and GitHub to collect downloader contact info, uploader government IDs, and 2-year IP logs for models derived from entities of concern, including quantized derivatives.",
+                market: "QQQ falls -3.23% to $632.60 alongside Fed 25bps hike; BTC holds near $44,500.",
+                reality: "Imposes banking-style surveillance on open-weight AI, treating quantized local models as national security risks.",
+                type: "Regulatory Fire Hose"
+            },
+            {
+                id: 11,
+                date: "December 11, 2026",
+                category: "pushback",
+                title: "200+ Cryptographers & Builders Rebel",
+                actor: "Hellman, Schneier, Boneh & Hugging Face",
+                summary: "Over 200 cryptographers sign an open letter warning that blinding defensive researchers weakens internet security. Open-source builders rally around decentralized peer-to-peer registries.",
+                market: "QQQ recovers to $640.57; BTC retests $45,620.",
+                reality: "Independent security experts expose the Backdraft playbook: the fires were exaggerated, and the fire hose is gatekeeping.",
+                type: "Open-Source Resurgence"
+            }
+        ];
+
+        function renderTimeline(filterCategory = 'all') {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+
+            const filtered = milestones.filter(m => {
+                if (filterCategory === 'all') return true;
+                if (filterCategory === 'fud') return m.category === 'fud';
+                if (filterCategory === 'market') return m.category === 'fud' || m.id === 8;
+                if (filterCategory === 'washington') return m.category === 'washington';
+                return false;
+            });
+
+            filtered.forEach(m => {
+                const isFud = m.category === 'fud';
+                const isWash = m.category === 'washington';
+                const isPush = m.category === 'pushback';
+                
+                let borderClass = 'border-slate-800 hover:border-slate-700';
+                let tagColor = 'bg-slate-800 text-slate-300';
+                if (isFud) { borderClass = 'border-red-900/50 hover:border-red-700/60 bg-red-950/10'; tagColor = 'bg-red-500/10 text-red-400 border border-red-500/20'; }
+                if (isWash) { borderClass = 'border-blue-900/50 hover:border-blue-700/60 bg-blue-950/10'; tagColor = 'bg-blue-500/10 text-blue-400 border border-blue-500/20'; }
+                if (isPush) { borderClass = 'border-emerald-900/50 hover:border-emerald-700/60 bg-emerald-950/10'; tagColor = 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'; }
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border ${borderClass} cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0`;
+                card.onclick = () => selectMilestone(m.id);
+                card.id = `card-${m.id}`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-amber-500 font-mono">${m.date}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase ${tagColor}">${m.type}</span>
+                    </div>
+                    <h4 class="font-bold text-white mt-1.5 text-sm md:text-base">${m.title}</h4>
+                    <p class="text-xs text-slate-400 mt-1 line-clamp-1">${m.actor}</p>
+                `;
+
+                container.appendChild(card);
+            });
+
+            if (filtered.length > 0) {
+                selectMilestone(filtered[0].id);
+            }
+        }
+
+        function selectMilestone(id) {
+            const m = milestones.find(item => item.id === id);
+            if (!m) return;
+
+            // Update details panel
+            document.getElementById('detail-title').innerText = m.title;
+            document.getElementById('detail-actor').innerText = `${m.date} • ${m.actor}`;
+            document.getElementById('detail-summary').innerText = m.summary;
+
+            const marketBox = document.getElementById('detail-market-box');
+            const marketText = document.getElementById('detail-market');
+            if (m.market) {
+                marketText.innerText = m.market;
+                marketBox.classList.remove('hidden');
+            } else {
+                marketBox.classList.add('hidden');
+            }
+
+            const realityBox = document.getElementById('detail-reality-box');
+            const realityText = document.getElementById('detail-reality');
+            if (m.reality) {
+                realityText.innerText = m.reality;
+                realityBox.classList.remove('hidden');
+            } else {
+                realityBox.classList.add('hidden');
+            }
+
+            // Highlight selected card
+            document.querySelectorAll('[id^="card-"]').forEach(el => {
+                el.classList.remove('ring-1', 'ring-amber-500', 'bg-slate-800/40');
+            });
+            const activeCard = document.getElementById(`card-${id}`);
+            if (activeCard) {
+                activeCard.classList.add('ring-1', 'ring-amber-500', 'bg-slate-800/40');
+            }
+        }
+
+        function filterTimeline(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200";
+            });
+            const activeBtn = document.getElementById(`btn-${category}`);
+            if (activeBtn) {
+                activeBtn.className = "filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-amber-500 text-slate-950 transition-all duration-200";
+            }
+            renderTimeline(category);
+        }
+
+        // Initial load
+        window.onload = () => {
+            renderTimeline('all');
+        };
+    </script>
+</body>
+</html>
