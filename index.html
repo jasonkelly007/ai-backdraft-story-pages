@@ -4,7 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The AI Backdraft: Timeline & Market Divergence (2026)</title>
+    <meta name="description" content="Interactive timeline and market chart: how Big Tech's AI panic campaign diverged from Wall Street while Bitcoin fell from $80K to $45K. Visual companion to The AI Backdraft.">
+    <!-- Open Graph (LinkedIn / Facebook unfurl) -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Retail Trader & Builder Network">
+    <meta property="og:title" content="The AI Backdraft: Timeline & Market Divergence (2026)">
+    <meta property="og:description" content="How Big Tech lit the fire, Wall Street shrugged, and Bitcoin took the fall ($80K → $45K). Interactive timeline, market chart and full story.">
+    <meta property="og:url" content="https://jasonkelly007.github.io/ai-backdraft-story-pages/">
+    <meta property="og:image" content="https://jasonkelly007.github.io/ai-backdraft-story-pages/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The AI Backdraft — QQQ -6.9%, BTC -43.0%, CIBR +20.1% (base Jul 28, 2026 = 100)">
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The AI Backdraft: Timeline & Market Divergence (2026)">
+    <meta name="twitter:description" content="How Big Tech lit the fire, Wall Street shrugged, and Bitcoin took the fall ($80K → $45K).">
+    <meta name="twitter:image" content="https://jasonkelly007.github.io/ai-backdraft-story-pages/og-image.png">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
         .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
@@ -37,18 +54,26 @@
             </div>
         </header>
 
+        <!-- Section tabs -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-6" aria-label="Page sections">
+            <a href="#market-chart" class="px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">Market Chart</a>
+            <a href="#timeline" class="px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">Timeline</a>
+            <a href="#story" class="px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">The Story</a>
+            <a href="#citations" class="px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">Citations</a>
+        </nav>
+
         <!-- Interactive Tabs/Filters -->
-        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4">
-            <button onclick="filterTimeline('all')" id="btn-all" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-amber-500 text-slate-950 transition-all duration-200">
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4" role="group" aria-label="Timeline filters">
+            <button onclick="filterTimeline('all')" id="btn-all" aria-pressed="true" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-amber-500 text-slate-950 transition-all duration-200">
                 All 11 Milestones
             </button>
-            <button onclick="filterTimeline('fud')" id="btn-fud" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
+            <button onclick="filterTimeline('fud')" id="btn-fud" aria-pressed="false" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
                 Multi-Stage Crypto FUD
             </button>
-            <button onclick="filterTimeline('market')" id="btn-market" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
+            <button onclick="filterTimeline('market')" id="btn-market" aria-pressed="false" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
                 Market Divergence (QQQ vs BTC)
             </button>
-            <button onclick="filterTimeline('washington')" id="btn-washington" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
+            <button onclick="filterTimeline('washington')" id="btn-washington" aria-pressed="false" class="filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200">
                 Washington Fire Hose (TRACE & SAFE AI)
             </button>
         </div>
@@ -57,19 +82,19 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
             <!-- Left & Center: Chart & Timeline Track -->
-            <div class="lg:col-span-2 space-y-6">
+            <div class="lg:col-span-2 space-y-6" id="timeline">
                 <!-- Market Performance Visualizer -->
-                <div class="bg-[#090d16] border border-slate-800/80 rounded-xl p-4 md:p-6">
-                    <div class="flex items-center justify-between mb-4">
+                <div class="bg-[#090d16] border border-slate-800/80 rounded-xl p-4 md:p-6" id="market-chart">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h3 class="text-sm font-bold tracking-wider text-slate-400 uppercase font-sans-ui">
                             Performance Index (Base Jul 28, 2026 = 100)
                         </h3>
                         <div class="flex items-center gap-4 text-xs font-semibold">
                             <span class="flex items-center gap-1.5 text-blue-400">
-                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> QQQ: -0.8%
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> QQQ: -6.9%
                             </span>
                             <span class="flex items-center gap-1.5 text-red-400">
-                                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> BTC: -45.5%
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> BTC: -43.0%
                             </span>
                             <span class="flex items-center gap-1.5 text-emerald-400">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> CIBR: +20.1%
@@ -77,32 +102,13 @@
                         </div>
                     </div>
 
-                    <!-- Mini chart representation -->
-                    <div class="h-48 relative border-b border-l border-slate-800 flex items-end justify-between px-2 pt-4">
-                        <!-- Background Grid lines -->
-                        <div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 text-[10px] text-slate-600">
-                            <div class="border-t border-slate-700 w-full pt-1">+20% (CIBR)</div>
-                            <div class="border-t border-slate-700 w-full pt-1">0% (Jul 28 Base)</div>
-                            <div class="border-t border-slate-700 w-full pt-1">-20%</div>
-                            <div class="border-t border-slate-700 w-full pt-1">-45% (BTC Low)</div>
-                        </div>
-
-                        <!-- Sparklines SVG overlay -->
-                        <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 100 100">
-                            <!-- CIBR green -->
-                            <path d="M 0 50 L 15 48 L 35 45 L 55 42 L 75 35 L 85 32 L 100 30" fill="none" stroke="#10b981" stroke-width="2.5" />
-                            <!-- QQQ blue -->
-                            <path d="M 0 50 L 15 47 L 35 48 L 55 52 L 75 49 L 85 53 L 100 51" fill="none" stroke="#3b82f6" stroke-width="2.5" />
-                            <!-- BTC red-orange -->
-                            <path d="M 0 50 L 15 54 L 35 59 L 55 64 L 75 72 L 85 92 L 100 87" fill="none" stroke="#ef4444" stroke-width="2.5" />
-                        </svg>
-
-                        <!-- Marker points and dates -->
-                        <div class="absolute bottom-1 left-2 text-[10px] text-slate-500">Jul 28 ($80K)</div>
-                        <div class="absolute bottom-1 left-1/3 text-[10px] text-slate-500">Sep-Nov</div>
-                        <div class="absolute bottom-1 right-24 text-[10px] text-red-400 font-semibold">Dec 2-4 ($41.7K)</div>
-                        <div class="absolute bottom-1 right-2 text-[10px] text-slate-500">Dec 11 ($45.6K)</div>
+                    <!-- Interactive Chart.js chart: hover any point for date, index and price -->
+                    <div class="relative h-56 w-full">
+                        <canvas id="marketCanvas" role="img" aria-label="Line chart, performance index base July 28 2026 equals 100: QQQ ends at 93.1, Bitcoin ends at 57.0 after a low near 52, CIBR ends at 120.1"></canvas>
                     </div>
+                    <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                        Lines connect milestone price points (QQQ $688, BTC $80,000, CIBR index 100 on Jul 28). BTC low $41,700 on Dec 4 (index 52.1); CIBR plotted at its known points only.
+                    </p>
                 </div>
 
                 <!-- Timeline Cards Container -->
@@ -144,13 +150,136 @@
             </div>
         </div>
 
+        <!-- The Story (full text of the LinkedIn article) -->
+        <section id="story" class="mt-8 pt-6 border-t border-slate-800">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                <h2 class="text-lg md:text-xl font-bold font-serif-display text-white">The Story</h2>
+                <p class="text-xs text-slate-500">Full text of the LinkedIn article — expand any section</p>
+            </div>
+
+            <div class="space-y-3 mt-4">
+                <details class="group bg-slate-900/40 border border-slate-800 rounded-xl">
+                    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-200 hover:text-white list-none flex items-center justify-between">
+                        Opening: The Skynet Blueprint
+                        <span class="text-amber-500 text-xs uppercase tracking-wider group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed space-y-3">
+                        <p>In 1984, James Cameron's <em>The Terminator</em> gave us Skynet, and <em>Terminator 2</em> etched August 29, 1997 into pop culture's permanent wiring as Judgment Day, the moment a self-aware defense computer decides humanity is the threat and launches the missiles. For forty years, Hollywood trained the public to picture artificial intelligence not as linear algebra running on graphics cards, but as a rogue military mainframe waiting to wipe out civilization.</p>
+                        <p>Today's frontier AI executives are reading directly from that screenplay. The only difference is that the missiles have been replaced by encryption keys, and the target has shifted from the military to your Bitcoin wallet.</p>
+                    </div>
+                </details>
+
+                <details class="group bg-slate-900/40 border border-slate-800 rounded-xl">
+                    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-200 hover:text-white list-none flex items-center justify-between">
+                        1. Lighting the Match on National Television
+                        <span class="text-amber-500 text-xs uppercase tracking-wider group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed space-y-3">
+                        <p>On January 12, 2026, <em>The New York Times</em> ran Dario Amodei's essay "The Adolescence of Technology." Amodei wrote that the "peril" of AI is "too great" to ignore, warning of "large-scale harm, societal-scale harm." It was a masterclass in existential framing.</p>
+                        <p>By March, Anthropic had quietly abandoned its 2023 Responsible Scaling Policy in favor of a new "Risk Management System" that matched industry rivals. Months later, CEO Dario Amodei stood before a congressional hearing to admit the industry has "no real brakes."</p>
+                        <p>Meanwhile, the company was preparing an $81.3 billion IPO, publicly withholding its next flagship model (Mythos) citing "technical safety risks" even as it rolled out a restricted beta to Fortune 500 executives, while competitors shipped unrestricted models freely.</p>
+                        <p>When the headlines arrived on November 30, they carried the perfect Hollywood framing: <em>AI pause announced over encryption breakthrough</em>. In reality, Anthropic was taking a six-week pause to buy time on a model that had not met its own internal compute benchmarks.</p>
+                        <p>By December 11, over 200 of the world's leading cryptographers and builders — including Bruce Schneier, Martin Hellman, and Dan Boneh — had signed a unified open letter warning that the existential threat was not an AI that could break RSA-2048, but the corporate and political machinery using fake panic to regulate the entire field out of existence.</p>
+                    </div>
+                </details>
+
+                <details class="group bg-slate-900/40 border border-slate-800 rounded-xl">
+                    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-200 hover:text-white list-none flex items-center justify-between">
+                        2. The Market Tape: Wall Street Shrugged
+                        <span class="text-amber-500 text-xs uppercase tracking-wider group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed space-y-3">
+                        <p>If artificial intelligence truly posed an existential threat to every financial system on Earth, the professional algorithms would have pulled the sell switch in nanoseconds. They didn't.</p>
+                        <p>While crypto traders were losing their life savings over a "mathematical impossibility," the Nasdaq-100 (<code class="text-amber-400 font-mono text-xs">QQQ</code>) held steady around <strong>$666 to $672</strong>. Cybersecurity stocks (<code class="text-emerald-400 font-mono text-xs">CIBR</code> up 8.33%, <code class="text-emerald-400 font-mono text-xs">PANW</code> up 14.17%) soaked up the rotation as institutions bought the "defense" to AI's "offense."</p>
+                        <p>Wall Street wasn't running for the hills. They were laughing all the way to the bank.</p>
+                        <p>But on the retail trading floor, the damage was catastrophic. <strong>Bitcoin plunged from $80,000 to $41,000</strong>, wiping over $200 billion off the entire market cap in less than 48 hours. Retail investors capitulated at the exact local bottom, absorbing an estimated $4B to $9B in realized losses.</p>
+                        <p>The divergence was surgical: <strong>Bitcoin dropped ~45%</strong> while the institutional ETFs (QQQ and CIBR) remained flat or gained ground. The story wasn't that AI broke math. The story was that AI generated the panic necessary to shake loose cheap liquidity from Bitcoin holders right before the Fed rate hike on December 10.</p>
+                    </div>
+                </details>
+
+                <details class="group bg-slate-900/40 border border-slate-800 rounded-xl">
+                    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-200 hover:text-white list-none flex items-center justify-between">
+                        3. Washington Sprints to Turn the Hoses On
+                        <span class="text-amber-500 text-xs uppercase tracking-wider group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed space-y-3">
+                        <p>Like the corrupt officials in <em>Backdraft</em>, the legislative branch wasted no time using the manufactured fire as justification for a power grab.</p>
+                        <p>Just two days after the fake panic headlines hit, on December 2, Reps. Sara Jacobs, Celeste Maloy, and Don Beyer introduced the <strong>SAFE AI Act</strong>. The draft bill threatens to place perpetual strict liability on any U.S. researcher or startup that publishes open weights, effectively making it impossible to share models legally or carry insurance.</p>
+                        <p>Then, on December 9, Representatives Gottheimer and Moolenaar escalated further, introducing the <strong>TRACE Act (H.R. 11301)</strong>. The bill mandates banking-style KYC requirements for model hosting platforms, forcing Hugging Face and GitHub to collect government IDs, contact details, and IP logs from every user downloading "models of concern."</p>
+                        <p>Together, these bills reveal the ultimate motive: using the fear of AI math to centralize control over open source development and eliminate local privacy.</p>
+                    </div>
+                </details>
+
+                <details class="group bg-slate-900/40 border border-slate-800 rounded-xl">
+                    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-200 hover:text-white list-none flex items-center justify-between">
+                        4. The Medical Proof: Why Local AI Wins
+                        <span class="text-amber-500 text-xs uppercase tracking-wider group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed space-y-3">
+                        <p>Nowhere is the "fire vs. hose" dynamic clearer than in healthcare.</p>
+                        <p>The average healthcare data breach now costs <strong>$9.77 million</strong>. With 67% of patient data already migrating to the cloud, the industry faces an impossible choice: pay a massive monthly subscription fee to Microsoft for Azure AI Copilot or OpenAI GPT-4o to handle clinical documentation, while simultaneously opening the door to massive HIPAA violations and vendor lock-in.</p>
+                        <p>There is a third option: <strong>Local open-source inference</strong>.</p>
+                        <p>Running specialized medical models like <em>Qwen 2.5 Medical</em> or <em>Llama 3.1 8B</em> on a local workstation in the practice costs roughly <strong>$1,000 per year</strong> in electricity and hardware amortization. It keeps Protected Health Information (PHI) entirely within the clinic's firewall and delivers zero-latency clinical answers without an internet connection.</p>
+                        <p>Local AI isn't just an academic preference for cryptographers. It is the only path to digital sovereignty for independent medical practices in 2026.</p>
+                    </div>
+                </details>
+
+                <details class="group bg-slate-900/40 border border-slate-800 rounded-xl">
+                    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-200 hover:text-white list-none flex items-center justify-between">
+                        5. The Streaming Precedent &amp; The Great Model Torrent
+                        <span class="text-amber-500 text-xs uppercase tracking-wider group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed space-y-3">
+                        <p>If you want to know where this campaign ends, look at what happened to streaming TV.</p>
+                        <p>In 2019, Netflix and Hulu were dirt cheap. Then, after the libraries were monopolized and alternatives were squeezed out, prices exploded. Disney+ went from <strong>$7 to $18 a month</strong>, plus mandatory ad tiers, plus artificial paywalls.</p>
+                        <p>This is the exact roadmap Big Tech wants for AI models. First, they lobby for strict licensing, ID requirements, and liability rules on open weights (the SAFE AI and TRACE Acts). Then they pull the best models behind high-cost API walls, charging you <strong>$200 a month</strong> for what used to be free.</p>
+                        <p>When they make legal distribution impossible, independent developers will be forced into the shadows to download decentralized, peer-to-peer torrents of the very models Big Tech tried to bury. The harder they turn off the taps, the wider the floodgates of local open-source adoption will burst open.</p>
+                        <p>The fires were never about saving civilization. They were about selling you the hose.</p>
+                    </div>
+                </details>
+
+                <details class="group bg-slate-900/40 border border-slate-800 rounded-xl">
+                    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-slate-200 hover:text-white list-none flex items-center justify-between">
+                        Closing: The Backdraft
+                        <span class="text-amber-500 text-xs uppercase tracking-wider group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-sm text-slate-300 leading-relaxed space-y-3">
+                        <p>Don't get spooked by the smoke machine. Follow the receipts.</p>
+                        <p>The cryptography isn't broken. The math is sound. But the narrative is arson.</p>
+                        <p>Keep your private keys local. Keep your models open. And keep the fire hose in your own hands.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Citations -->
+        <section id="citations" class="mt-8 pt-6 border-t border-slate-800">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                <h2 class="text-lg md:text-xl font-bold font-serif-display text-white">Citations</h2>
+                <p class="text-xs text-slate-500">Sources referenced by the story and timeline</p>
+            </div>
+
+            <ol class="space-y-3 text-sm text-slate-400 leading-relaxed list-none">
+                <li class="pl-4 border-l-2 border-slate-800">Amodei, Dario. "The Adolescence of Technology." DarioAmodei.com, January 2026.</li>
+                <li class="pl-4 border-l-2 border-slate-800">Center for AI Safety. "Statement on AI Risk." Safe.ai, May 2023.</li>
+                <li class="pl-4 border-l-2 border-slate-800">Hassenger, Jesse. "Price hikes, ads and lower quality: has 'streamflation' ruined the TV experience?" <em>The Guardian</em>, September 24, 2026, <a href="https://www.theguardian.com/tv-and-radio/2026/sep/24/streaming-services-inflation-ads" target="_blank" rel="noopener" class="text-amber-500 hover:text-amber-400 underline underline-offset-2 break-all">theguardian.com/tv-and-radio/2026/sep/24/streaming-services-inflation-ads</a>.</li>
+                <li class="pl-4 border-l-2 border-slate-800">Hellman, Martin, Bruce Schneier, Dan Boneh, et al. "Open Letter on Cryptographic Research Restrictions and Defensive Security." December 11, 2026.</li>
+                <li class="pl-4 border-l-2 border-slate-800">IBM Security. Cost of a Data Breach Report (Healthcare Sector Benchmark). IBM Corporation, 2024–2026.</li>
+                <li class="pl-4 border-l-2 border-slate-800">Piszczek, Michał. AI Cryptanalysis Timeline and Cryptographic Audit (2019–2026). November 2026.</li>
+                <li class="pl-4 border-l-2 border-slate-800">United States Congress. SAFE AI Act Discussion Draft. Sponsored by Reps. Sara Jacobs, Celeste Maloy, and Don Beyer, 119th Congress, December 2, 2026.</li>
+                <li class="pl-4 border-l-2 border-slate-800">United States Congress. TRACE Act (H.R. 11301). Sponsored by Reps. Josh Gottheimer and John Moolenaar, 119th Congress, December 9, 2026.</li>
+                <li class="pl-4 border-l-2 border-slate-800">U.S. Department of Health and Human Services (HHS), Office for Civil Rights. 2026 Inflation-Adjusted HIPAA Civil Monetary Penalty Tiers and Enforcement Settlement Records. 2026.</li>
+                <li class="pl-4 border-l-2 border-slate-800">ValueStreamAI. "Cloud AI vs. Local AI for Medical Practices (2026)." ValueStreamAI Blog, 2026, <a href="https://valuestreamai.com/blog/cloud-ai-vs-local-ai-medical-practices-2026" target="_blank" rel="noopener" class="text-amber-500 hover:text-amber-400 underline underline-offset-2 break-all">valuestreamai.com/blog/cloud-ai-vs-local-ai-medical-practices-2026</a>.</li>
+            </ol>
+        </section>
+
         <!-- Footer Notes -->
         <footer class="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col md:flex-row md:justify-between gap-4">
             <div>
-                Data Sources: Market tape (NASDAQ: QQQ, BTC/USD, CIBR ETF, Jul-Dec 2026); Michał Piszczek AI Cryptanalysis Timeline (2019-2026); SAFE AI Act Draft (Dec 2, 2026); TRACE Act H.R. 11301 (Dec 9, 2026).
+                Data Sources: Market tape (NASDAQ: QQQ, BTC/USD, CIBR ETF, Jul-Dec 2026); Michał Piszczek AI Cryptanalysis Timeline (2019-2026); SAFE AI Act Draft (Dec 2, 2026); TRACE Act H.R. 11301 (Dec 9, 2026). <a href="#citations" class="text-amber-500 hover:text-amber-400 underline underline-offset-2">Full citations</a>.
             </div>
             <div>
-                &copy; 2026 Retail Trader & Builder Network. Shared under Open Weights / Public Discourse.
+                &copy; 2026 Retail Trader &amp; Builder Network. Shared under Open Weights / Public Discourse.
             </div>
         </footer>
     </div>
@@ -303,8 +432,9 @@
                 if (isWash) { borderClass = 'border-blue-900/50 hover:border-blue-700/60 bg-blue-950/10'; tagColor = 'bg-blue-500/10 text-blue-400 border border-blue-500/20'; }
                 if (isPush) { borderClass = 'border-emerald-900/50 hover:border-emerald-700/60 bg-emerald-950/10'; tagColor = 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'; }
 
-                const card = document.createElement('div');
-                card.className = `p-4 rounded-xl border ${borderClass} cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0`;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `w-full text-left p-4 rounded-xl border ${borderClass} cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0`;
                 card.onclick = () => selectMilestone(m.id);
                 card.id = `card-${m.id}`;
 
@@ -365,16 +495,103 @@
         function filterTimeline(category) {
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 btn.className = "filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all duration-200";
+                btn.setAttribute('aria-pressed', 'false');
             });
             const activeBtn = document.getElementById(`btn-${category}`);
             if (activeBtn) {
                 activeBtn.className = "filter-btn px-4 py-2 text-xs md:text-sm font-semibold rounded-lg bg-amber-500 text-slate-950 transition-all duration-200";
+                activeBtn.setAttribute('aria-pressed', 'true');
             }
             renderTimeline(category);
         }
 
+        // Interactive market chart (Chart.js) — index values base Jul 28, 2026 = 100
+        // derived from the milestone prices: QQQ $688, BTC $80,000, CIBR 100.
+        function initMarketChart() {
+            if (typeof Chart === 'undefined') return;
+            const ctx = document.getElementById('marketCanvas');
+            if (!ctx) return;
+
+            const labels = ['Jul 28', 'Sep 15', 'Nov 20', 'Nov 30', 'Dec 2', 'Dec 4', 'Dec 8', 'Dec 9', 'Dec 10', 'Dec 11'];
+            const qqq = [100.0, 107.5, 88.4, 96.8, 97.7, null, 94.3, null, 91.9, 93.1];
+            const btc = [100.0, 89.4, 78.1, 73.8, 73.8, 52.1, 54.8, 55.6, null, 57.0];
+            const cibr = [100.0, null, null, 100.0, 100.0, 108.33, null, null, null, 120.1];
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'QQQ',
+                            data: qqq,
+                            borderColor: '#3b82f6',
+                            backgroundColor: '#3b82f6',
+                            borderWidth: 2.5,
+                            tension: 0.25,
+                            spanGaps: true,
+                            pointRadius: 3,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'BTC',
+                            data: btc,
+                            borderColor: '#ef4444',
+                            backgroundColor: '#ef4444',
+                            borderWidth: 2.5,
+                            tension: 0.25,
+                            spanGaps: true,
+                            pointRadius: 3,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'CIBR',
+                            data: cibr,
+                            borderColor: '#10b981',
+                            backgroundColor: '#10b981',
+                            borderWidth: 2.5,
+                            tension: 0.25,
+                            spanGaps: true,
+                            pointRadius: 3,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            titleColor: '#f59e0b',
+                            bodyColor: '#f1f5f9',
+                            displayColors: true,
+                            callbacks: {
+                                label: (c) => `${c.dataset.label}: ${c.parsed.y !== null ? c.parsed.y.toFixed(1) : '—'} (base = 100)`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(51, 65, 85, 0.3)' }
+                        },
+                        y: {
+                            ticks: { color: '#64748b', font: { size: 10 }, callback: (v) => v },
+                            grid: { color: 'rgba(51, 65, 85, 0.3)' }
+                        }
+                    }
+                }
+            });
+        }
+
         // Initial load
         window.onload = () => {
+            initMarketChart();
             renderTimeline('all');
         };
     </script>
