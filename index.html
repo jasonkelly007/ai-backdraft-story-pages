@@ -411,6 +411,45 @@
             }
         ];
 
+        // Milestone id → index on the chart's horizontal (date) axis.
+        // Ids 1–4 predate Jul 28, 2026, so they have no position on this chart.
+        const chartIndexByMilestone = { 5: 0, 6: 1, 7: 2, 8: 3, 9: 4, 10: 7, 11: 9 };
+        let marketChart = null;
+        let chartMarkerIndex = null;
+
+        // Draws the amber "you are here" marker on the chart's horizontal axis
+        const chartMarkerPlugin = {
+            id: 'milestoneMarker',
+            afterDatasetsDraw(chart) {
+                if (chartMarkerIndex === null) return;
+                const x = chart.scales.x.getPixelForValue(chartMarkerIndex);
+                const { top, bottom } = chart.chartArea;
+                const c = chart.ctx;
+                c.save();
+                c.strokeStyle = '#f59e0b';
+                c.lineWidth = 2;
+                c.setLineDash([5, 4]);
+                c.beginPath();
+                c.moveTo(x, top);
+                c.lineTo(x, bottom);
+                c.stroke();
+                c.setLineDash([]);
+                chart.data.datasets.forEach(ds => {
+                    const v = ds.data[chartMarkerIndex];
+                    if (v === null || v === undefined) return;
+                    const y = chart.scales.y.getPixelForValue(v);
+                    c.beginPath();
+                    c.arc(x, y, 5, 0, Math.PI * 2);
+                    c.fillStyle = ds.borderColor;
+                    c.fill();
+                    c.strokeStyle = '#0f172a';
+                    c.lineWidth = 1.5;
+                    c.stroke();
+                });
+                c.restore();
+            }
+        };
+
         function renderTimeline(filterCategory = 'all') {
             const container = document.getElementById('timeline-container');
             container.innerHTML = '';
@@ -418,7 +457,10 @@
             const filtered = milestones.filter(m => {
                 if (filterCategory === 'all') return true;
                 if (filterCategory === 'fud') return m.category === 'fud';
-                if (filterCategory === 'market') return m.category === 'fud' || m.id === 8;
+                // Market Divergence = the decoupling window (Nov 19 → Dec 11): BTC
+                // crashes while QQQ holds, plus the aftermath — distinct from the
+                // FUD-stage filter, which covers the whole campaign (Jul 28 onward).
+                if (filterCategory === 'market') return m.id >= 7;
                 if (filterCategory === 'washington') return m.category === 'washington';
                 return false;
             });
@@ -493,6 +535,12 @@
                 activeCard.classList.add('ring-1', 'ring-amber-500', 'bg-slate-800/40');
             }
 
+            // Advance the marker along the chart's horizontal timeline
+            chartMarkerIndex = Object.prototype.hasOwnProperty.call(chartIndexByMilestone, id)
+                ? chartIndexByMilestone[id]
+                : null;
+            if (marketChart) marketChart.update();
+
             // On phones/tablets the detail panel sits below the list — bring it into view after a tap
             if (reveal && window.matchMedia('(max-width: 1023px)').matches) {
                 const panel = document.getElementById('detail-panel');
@@ -525,8 +573,9 @@
             const btc = [100.0, 89.4, 78.1, 73.8, 73.8, 52.1, 54.8, 55.6, null, 57.0];
             const cibr = [100.0, null, null, 100.0, 100.0, 108.33, null, null, null, 120.1];
 
-            new Chart(ctx, {
+            marketChart = new Chart(ctx, {
                 type: 'line',
+                plugins: [chartMarkerPlugin],
                 data: {
                     labels: labels,
                     datasets: [
