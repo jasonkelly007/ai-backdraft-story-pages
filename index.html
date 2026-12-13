@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The AI Backdraft: Timeline & Market Divergence (2026)</title>
+    <title>The AI Backdraft: Timeline &amp; Market Divergence (2026)</title>
     <meta name="description" content="Interactive timeline and market chart: how Big Tech's AI panic campaign diverged from Wall Street while Bitcoin fell from $80K to $45K. Visual companion to The AI Backdraft.">
     <!-- Open Graph (LinkedIn / Facebook unfurl) -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Retail Trader & Builder Network">
-    <meta property="og:title" content="The AI Backdraft: Timeline & Market Divergence (2026)">
+    <meta property="og:title" content="The AI Backdraft: Timeline &amp; Market Divergence (2026)">
     <meta property="og:description" content="How Big Tech lit the fire, Wall Street shrugged, and Bitcoin took the fall ($80K → $45K). Interactive timeline, market chart and full story.">
     <meta property="og:url" content="https://jasonkelly007.github.io/ai-backdraft-story-pages/">
     <meta property="og:image" content="https://jasonkelly007.github.io/ai-backdraft-story-pages/og-image.png">
@@ -17,7 +17,7 @@
     <meta property="og:image:alt" content="The AI Backdraft — QQQ -6.9%, BTC -43.0%, CIBR +20.1% (base Jul 28, 2026 = 100)">
     <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="The AI Backdraft: Timeline & Market Divergence (2026)">
+    <meta name="twitter:title" content="The AI Backdraft: Timeline &amp; Market Divergence (2026)">
     <meta name="twitter:description" content="How Big Tech lit the fire, Wall Street shrugged, and Bitcoin took the fall ($80K → $45K).">
     <meta name="twitter:image" content="https://jasonkelly007.github.io/ai-backdraft-story-pages/og-image.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -39,7 +39,6 @@
         <!-- Header Section -->
         <header class="border-b border-slate-800 pb-6 mb-8 text-center md:text-left md:flex md:items-center md:justify-between">
             <div>
-                <p class="text-amber-500 font-semibold tracking-widest text-xs uppercase mb-1 font-header">TIME-STYLE SPECIAL REPORT // FORENSIC MARKET ANALYSIS</p>
                 <h1 class="text-3xl md:text-4xl font-bold font-serif-display text-white tracking-tight leading-tight">
                     THE AI BACKDRAFT
                 </h1>
@@ -112,13 +111,16 @@
                 </div>
 
                 <!-- Timeline Cards Container -->
-                <div id="timeline-container" class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+                <div id="timeline-container" class="space-y-4 max-h-none lg:max-h-[500px] lg:overflow-y-auto pr-2 custom-scrollbar">
                     <!-- Dynamic cards injected via JS -->
+                    <noscript>
+                        <p class="text-sm text-slate-400 p-4 bg-slate-900/40 border border-slate-800 rounded-xl">JavaScript is disabled, so the interactive timeline can't render. The full story and citations below still work.</p>
+                    </noscript>
                 </div>
             </div>
 
             <!-- Right: Full Details Panel -->
-            <div class="bg-[#0b1322] border border-slate-800 rounded-xl p-6 h-fit sticky top-6">
+            <div id="detail-panel" class="bg-[#0b1322] border border-slate-800 rounded-xl p-6 h-fit sticky top-6">
                 <div id="detail-header" class="border-b border-slate-800 pb-4 mb-4">
                     <span id="detail-tag" class="px-2 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold uppercase rounded">
                         Selected Event
@@ -435,7 +437,7 @@
                 const card = document.createElement('button');
                 card.type = 'button';
                 card.className = `w-full text-left p-4 rounded-xl border ${borderClass} cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0`;
-                card.onclick = () => selectMilestone(m.id);
+                card.onclick = () => selectMilestone(m.id, true);
                 card.id = `card-${m.id}`;
 
                 card.innerHTML = `
@@ -455,7 +457,7 @@
             }
         }
 
-        function selectMilestone(id) {
+        function selectMilestone(id, reveal = false) {
             const m = milestones.find(item => item.id === id);
             if (!m) return;
 
@@ -489,6 +491,12 @@
             const activeCard = document.getElementById(`card-${id}`);
             if (activeCard) {
                 activeCard.classList.add('ring-1', 'ring-amber-500', 'bg-slate-800/40');
+            }
+
+            // On phones/tablets the detail panel sits below the list — bring it into view after a tap
+            if (reveal && window.matchMedia('(max-width: 1023px)').matches) {
+                const panel = document.getElementById('detail-panel');
+                if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         }
 
@@ -589,11 +597,16 @@
             });
         }
 
-        // Initial load
-        window.onload = () => {
-            initMarketChart();
+        // Render as soon as the DOM is ready — don't make the timeline wait on CDN fonts/images
+        document.addEventListener('DOMContentLoaded', () => {
             renderTimeline('all');
-        };
+            if (typeof Chart === 'undefined') {
+                const box = document.querySelector('#market-chart .relative');
+                if (box) box.innerHTML = '<p class="text-xs text-slate-500 py-10 text-center leading-relaxed">The chart library didn\'t load on this connection. The timeline and full story below still work.</p>';
+            } else {
+                initMarketChart();
+            }
+        });
     </script>
 </body>
 </html>
